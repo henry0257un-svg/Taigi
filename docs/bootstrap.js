@@ -24,6 +24,6 @@ async function start() {
       // Storage restrictions or unsupported isolation retain single-thread operation.
     }
   }
-  await import('./app.js?v=8');
+  await import('./app.js?v=9');
 }
 start();

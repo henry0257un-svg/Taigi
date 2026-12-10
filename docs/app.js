@@ -1,7 +1,7 @@
-import {initHanzi} from './hanzi-ui.mjs?v=8';
+import {initHanzi} from './hanzi-ui.mjs?v=9';
 const hanzi=initHanzi();
 const $=id=>document.getElementById(id);let worker=null,ready=false,busy=false,loading=false,recorder=null,stream=null,blob=null,url=null,interval=null,deadline=null,workerTimeout=null,start=0,requesting=false;
-const logs=[`時間：${new Date().toISOString()}`,`裝置：${navigator.userAgent}`,'版本：08 自動選字與多核心','模型：OpenVoiceOS/whisper-small-nan-tw-pinyin-onnx INT8 / WASM 自動選擇運算核心'];
+const logs=[`時間：${new Date().toISOString()}`,`裝置：${navigator.userAgent}`,'版本：09 自動選字與國語參考','模型：OpenVoiceOS/whisper-small-nan-tw-pinyin-onnx INT8 / WASM 自動選擇運算核心'];
 function log(s){logs.push(s);$('log').textContent=logs.join('\n');}log('頁面已開啟');
 function status(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
 const supported=!!(isSecureContext&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
