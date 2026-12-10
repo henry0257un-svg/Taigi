@@ -13,7 +13,8 @@ async function download(file){
 }
 export async function loadTaigi(){
  const ort=await import('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.wasm.min.mjs');
- ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
+ const threads=self.crossOriginIsolated && typeof SharedArrayBuffer!=='undefined'?Math.min(4,Math.max(1,navigator.hardwareConcurrency||1)):1;
+ ort.env.wasm.numThreads=threads;postMessage({type:'runtime',threads});ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/';
  const {AutoProcessor,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;
  // Standard Whisper small uses the same 80-bin feature extractor as tiny; no tiny weights are loaded.
  const processor=await AutoProcessor.from_pretrained('Xenova/whisper-tiny');

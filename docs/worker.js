@@ -1,7 +1,7 @@
 let pipeline,mode;
 self.onmessage=async({data})=>{try{if(data.type==='load'){
  mode=data.mode||'taigi';
- if(mode==='taigi'){const {loadTaigi}=await import('./taigi-engine.js?v=5');pipeline=await loadTaigi();}
+ if(mode==='taigi'){const {loadTaigi}=await import('./taigi-engine.js?v=8');pipeline=await loadTaigi();}
  else{const {pipeline:create,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;const base=await create('automatic-speech-recognition','Xenova/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>postMessage({type:'progress',status:p.status,file:p.file,progress:p.progress})});pipeline=audio=>base(audio,{language:'chinese',task:'transcribe',max_new_tokens:96});}
  postMessage({type:'ready',mode});
 }else if(data.type==='run'){
