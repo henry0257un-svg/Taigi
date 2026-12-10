@@ -1,0 +1,10 @@
+Whisper Small Taiwanese browser experiment
+Source model: linshoufan/linshoufanfork-whisper-small-nan-tw-pinyin
+ONNX export: OpenVoiceOS/whisper-small-nan-tw-pinyin-onnx
+Pinned revision: 2c70344b81e8e0ef3f20a8fcc556e399bd5e6e16
+License declared by source and export: Apache-2.0
+https://www.apache.org/licenses/LICENSE-2.0
+Modified 2026-11-09: encoder ConvInteger operators rewritten as float Cast/Sub/Conv
+for ONNX Runtime Web compatibility. Quantized weights remain unchanged and are
+downloaded from the source repository. Floating-point accumulation can introduce
+small rounding differences. See scripts/patch-encoder.py in the project source.

@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildDictionary,segment,compose,key,csvRows} from '../docs/hanzi-engine.mjs';
+const dict=buildDictionary(readFileSync(new URL('../docs/dictionary/words.csv',import.meta.url),'utf8'));
+assert.ok(dict.count>20000);
+const lookup=(text)=>segment(dict,text).filter(p=>!p.literal);
+assert.equal(key('TSIA̍H'),key('tsia̍h'));
+assert.equal(key('lí',true),'li');assert.notEqual(key('lí',true),key('li̍t',true));
+for(const reading of ['Kin-á-li̍t','kin-á-ji̍t','kin á li̍t'])assert.ok(lookup(reading).some(p=>p.candidates.some(e=>e.title==='今仔日'&&e.type==='exact')));
+const sentence=segment(dict,'Kin-á-li̍t beh tsia̍h siánn?');assert.equal(compose(sentence),'Kin-á-li̍t beh tsia̍h siánn?');
+for(const [reading,title] of [['beh','欲'],['tsia̍h','食'],['siánn','啥']])assert.ok(lookup(reading).some(p=>p.candidates.some(e=>e.title===title&&e.type==='exact')));
+for(const p of sentence){if(p.candidates)p.selected=p.candidates.find(e=>['今仔日','欲','食','啥'].includes(e.title));}
+assert.equal(compose(sentence),'今仔日欲食啥?');
+assert.ok(lookup('it-tō-lióng-tuân').some(p=>p.candidates.some(e=>e.title==='一刀兩斷'&&e.type==='tone')));
+assert.ok(!lookup('Kin-á lí beh tsia̍h-sánn').some(p=>p.candidates.some(e=>e.title==='今仔日')));
+const mixed=segment(dict,'你好，xyzxyz!');assert.equal(compose(mixed),'你好，xyzxyz!');assert.equal(mixed.find(p=>p.raw==='xyzxyz').candidates.length,0);
+assert.equal(compose(segment(dict,'')),'');assert.throws(()=>segment(dict,'x'.repeat(601)));
+assert.deepEqual(csvRows('a,b\n"a,b","c""d"\n'),[['a','b'],['a,b','c"d']]);
+console.log(`Passed: dictionary ${dict.count} reading entries, exact/toneless lookup, dialect readings, punctuation, unknowns, no invented syllables.`);
+for(const text of ['Kin-á-li̍t beh tsia̍h siánn?','Kin-á lí beh tsia̍h-sánn'])console.log(text,lookup(text).map(p=>({raw:p.raw,top:p.candidates.slice(0,3)})));
+const reported=segment(dict,'Lí hō tsia̍h pa muí');
+assert.equal(compose(reported),'Lí hō tsia̍h pa muí');
+assert.equal(reported.find(p=>p.raw==='Lí').candidates[0].title,'你');
+assert.equal(reported.find(p=>p.raw==='pa').candidates[0].title,'飽');
+assert.ok(!reported.find(p=>p.raw==='muí').candidates.some(e=>e.title==='未'));
