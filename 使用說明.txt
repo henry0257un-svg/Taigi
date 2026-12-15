@@ -1,0 +1,9 @@
+講看看 V13 ｜ Breeze 本機實驗
+解壓後將 docs 資料夾拖至 Taigi 儲存庫根目錄，提交至 main。只增加 docs/breeze/。Pages 來源維持 main /docs。
+發布後網址 https://henry0257un-svg.github.io/Taigi/breeze/
+請用桌面 Chrome 或 Edge。不能直接雙擊 HTML。手機記憶體可能不足。關掉其他分頁、接電源、用 Wi-Fi。
+按「準備 Breeze 模型」。首次約 1.08 GB，第一次讀取及驗證也需要時間。自動下載失敗可改用手動選檔。快取由瀏覽器管理，可能需再下載。
+用相同的 15 秒內音檔比較一般模式、短句加速與 Colab。確認主詞、問句、否定是否正確。此版本在本機處理音訊，不需要金鑰或付費主機。下載模型仍需網路。
+量化版可能與原模型不同，沒有速度或準確率保證。停止辨識會卸載模型。
+模型來源 https://huggingface.co/doggy8088/Breeze-ASR-26-GGML （Q5_0，Apache-2.0）源自 MediaTek-Research/Breeze-ASR-26。權重不含於壓縮檔。
+@fugood/node-whisper-wasm 1.2.0-rc.3 (MIT) 修改模型串流、驗證、載入後釋放虛擬檔和注意力設定。OpenCC-JS 1.4.2、js-sha256 1.1.0 隨附授權。
