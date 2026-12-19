@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>講看看｜台語轉國語</title><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important}audio{width:100%;margin:14px 0}#info{font-size:1.15rem}#spin{display:inline-block;vertical-align:middle;border:4px solid #ccd3cf;border-top-color:#144e43;border-radius:50%;width:28px;height:28px;animation:turn 1s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#spin{animation:none}}.intro{padding-bottom:20px}button{margin-bottom:10px}button:focus-visible{outline:3px solid #a4472d;outline-offset:2px}input{max-width:100%;font-size:1rem;margin:12px 0}input[type=checkbox]{width:24px;height:24px}#setup{margin-bottom:20px}</style></head>
+<body><header><a class="brand" href="./">講看看 <small>TAIGI LAB / 13</small></a><button class="secondary" id="size">字再大一點</button></header>
+<main><section class="intro"><h1>講台語，<br>寫成國語<span>。</span></h1><p>用平常說話的速度，一次說一句。<br>按「在本機辨識」後，錄音留在這台裝置。第一次需下載約 1.08 GB，建議用電腦與 Wi-Fi。手機可能因記憶體不足而關閉頁面。</p></section>
+<section class="panel"><div class="step"><h2>01　說一句台語</h2><button id="read" class="textButton">聽操作提示</button></div>
+<p id="info" role="status">正在檢查瀏覽器…</p><div id="wait"><span id="spin"></span> <span id="timer"></span></div>
+<div id="setup" hidden><button id="fetch" class="primary">準備 Breeze 模型</button><details><summary>下載失敗？手動選模型</summary><p><a href="https://huggingface.co/doggy8088/Breeze-ASR-26-GGML/resolve/main/ggml-model-q5_0.bin" target="_blank">下載 Q5 模型</a>，再選擇下載的 .bin 檔。</p><input type="file" id="model" accept=".bin"></details></div>
+<label><input id="fast" type="checkbox"> 短句加速實驗（可能影響準確度）</label>
+<label>使用現有錄音（15 秒內）<br><input type="file" accept="audio/*,.m4a" id="pick" disabled></label>
+<button class="primary" id="record" disabled>開始錄音</button>
+<audio id="audio" hidden controls></audio>
+<button class="primary" hidden id="send">在本機辨識</button><button id="cancel" hidden class="secondary">停止並卸載模型</button>
+<button class="secondary" hidden id="retry">重新連線</button></section>
+<section class="panel"><div class="step"><h2><label for="result">02　國語文字</label></h2><p class="hint">點文字就能改。傳送前請核對人名、時間和意思。</p></div>
+<textarea id="result" placeholder="辨識完成後，文字會出現在這裡。"></textarea><p id="timing"></p><button class="primary" id="copy" disabled>複製文字</button><button class="secondary" id="clear">清除錄音與文字</button><p id="note" role="status"></p></section></main>
+<script src="opencc.js"></script><script src="app.js"></script></body></html>
